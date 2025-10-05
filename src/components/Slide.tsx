@@ -23,14 +23,14 @@ export default function Slide({ title, subtitle, children, type = 'content' }: S
   };
 
   return (
-    <div className={`min-h-screen flex items-center justify-center p-8 ${bgColors[type]} transition-all duration-700`}>
-      <div className="max-w-5xl w-full">
-        <div className="text-center mb-12">
-          <h1 className={`text-5xl md:text-6xl font-bold mb-4 ${textColors[type]} animate-fade-in`}>
+    <div className={`min-h-screen flex items-start justify-center p-8 pt-16 ${bgColors[type]} transition-all duration-700`}>
+      <div className="max-w-5xl w-full flex flex-col">
+        <div className="text-center mb-8">
+          <h1 className={`text-4xl md:text-5xl font-bold mb-3 ${textColors[type]} animate-fade-in`}>
             {title}
           </h1>
           {subtitle && (
-            <h2 className={`text-2xl md:text-3xl ${textColors[type]} opacity-90 animate-fade-in-delay`}>
+            <h2 className={`text-xl md:text-2xl ${textColors[type]} opacity-90 animate-fade-in-delay`}>
               {subtitle}
             </h2>
           )}
