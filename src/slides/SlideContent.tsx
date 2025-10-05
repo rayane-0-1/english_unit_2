@@ -3,17 +3,17 @@ import { useState } from 'react';
 
 export const TitleSlide = () => (
   <div className="text-center">
-    <div className="mb-8 flex justify-center">
+    <div className="mb-8 flex justify-center animate-on-enter">
       <Users className="w-32 h-32 text-white/90 animate-bounce-slow" />
     </div>
-    <p className="text-xl md:text-2xl text-white/80 max-w-2xl mx-auto">
+    <p className="text-xl md:text-2xl text-white/80 max-w-2xl mx-auto animate-on-enter">
       Exploring Social Issues, Past and Present
     </p>
   </div>
 );
 
 export const Slide1 = () => (
-  <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-xl">
+  <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-xl animate-on-enter">
     <div className="flex items-start gap-6 mb-8">
       <BookOpen className="w-12 h-12 text-blue-600 flex-shrink-0" />
       <div>
@@ -25,7 +25,7 @@ export const Slide1 = () => (
     </div>
 
     <div className="grid md:grid-cols-2 gap-4">
-      <div className="bg-blue-50 p-6 rounded-xl hover:shadow-md transition-all duration-300 hover:-translate-y-1">
+      <div className="bg-blue-50 p-6 rounded-xl hover:shadow-md transition-all duration-300 hover:-translate-y-1 animate-on-enter">
         <h4 className="font-semibold text-xl mb-2 text-blue-800">Possible Topics</h4>
         <ul className="space-y-2 text-gray-700">
           <li className="flex items-start gap-2">
@@ -43,7 +43,7 @@ export const Slide1 = () => (
         </ul>
       </div>
 
-      <div className="bg-blue-50 p-6 rounded-xl hover:shadow-md transition-all duration-300 hover:-translate-y-1">
+      <div className="bg-blue-50 p-6 rounded-xl hover:shadow-md transition-all duration-300 hover:-translate-y-1 animate-on-enter">
         <h4 className="font-semibold text-xl mb-2 text-blue-800">Questions to Consider</h4>
         <ul className="space-y-2 text-gray-700">
           <li className="flex items-start gap-2">
@@ -75,7 +75,7 @@ export const Slide2 = () => {
   ];
 
   return (
-    <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-xl">
+    <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-xl animate-on-enter">
       <div className="flex items-start gap-6 mb-8">
         <FileText className="w-12 h-12 text-blue-600 flex-shrink-0" />
         <div>
@@ -90,7 +90,7 @@ export const Slide2 = () => {
         {vocabulary.map((item, index) => (
           <div
             key={index}
-            className="bg-gradient-to-br from-blue-50 to-indigo-50 p-5 rounded-xl hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-blue-100"
+            className="bg-gradient-to-br from-blue-50 to-indigo-50 p-5 rounded-xl hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-blue-100 animate-on-enter"
           >
             <h4 className="font-bold text-xl text-blue-800 mb-2">{item.word}</h4>
             <p className="text-gray-700">{item.definition}</p>
@@ -102,7 +102,7 @@ export const Slide2 = () => {
 };
 
 export const Slide3 = () => (
-  <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-xl">
+  <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-xl animate-on-enter">
     <div className="flex items-start gap-6 mb-8">
       <Ear className="w-12 h-12 text-blue-600 flex-shrink-0" />
       <div>
@@ -114,17 +114,17 @@ export const Slide3 = () => (
     </div>
 
     <div className="space-y-6">
-      <div className="bg-red-50 p-6 rounded-xl border-l-4 border-red-500 hover:shadow-md transition-all duration-300">
+      <div className="bg-red-50 p-6 rounded-xl border-l-4 border-red-500 hover:shadow-md transition-all duration-300 animate-on-enter">
         <h4 className="font-semibold text-xl mb-3 text-red-800">Unemployment</h4>
         <p className="text-gray-700">Lack of jobs leads to financial insecurity and affects family stability. Many struggle to find work that matches their skills.</p>
       </div>
 
-      <div className="bg-orange-50 p-6 rounded-xl border-l-4 border-orange-500 hover:shadow-md transition-all duration-300">
+      <div className="bg-orange-50 p-6 rounded-xl border-l-4 border-orange-500 hover:shadow-md transition-all duration-300 animate-on-enter">
         <h4 className="font-semibold text-xl mb-3 text-orange-800">Housing Crisis</h4>
         <p className="text-gray-700">Rising costs make it difficult for families to afford safe, stable housing. This issue affects both rural and urban areas.</p>
       </div>
 
-      <div className="bg-yellow-50 p-6 rounded-xl border-l-4 border-yellow-500 hover:shadow-md transition-all duration-300">
+      <div className="bg-yellow-50 p-6 rounded-xl border-l-4 border-yellow-500 hover:shadow-md transition-all duration-300 animate-on-enter">
         <h4 className="font-semibold text-xl mb-3 text-yellow-800">Healthcare Access</h4>
         <p className="text-gray-700">Not everyone can access quality medical care due to cost, location, or availability of services.</p>
       </div>
@@ -140,7 +140,7 @@ export const Slide4 = () => {
   });
 
   return (
-    <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-xl">
+    <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-xl animate-on-enter">
       <div className="flex items-start gap-6 mb-8">
         <FileText className="w-12 h-12 text-blue-600 flex-shrink-0" />
         <div>
@@ -152,7 +152,7 @@ export const Slide4 = () => {
       </div>
 
       <div className="space-y-6">
-        <div className="bg-blue-50 p-6 rounded-xl">
+        <div className="bg-blue-50 p-6 rounded-xl animate-on-enter">
           <label className="block font-semibold text-lg mb-3 text-blue-800">
             Climate Change Impact on Society
           </label>
@@ -165,7 +165,7 @@ export const Slide4 = () => {
           />
         </div>
 
-        <div className="bg-green-50 p-6 rounded-xl">
+        <div className="bg-green-50 p-6 rounded-xl animate-on-enter">
           <label className="block font-semibold text-lg mb-3 text-green-800">
             Education Equality
           </label>
@@ -178,7 +178,7 @@ export const Slide4 = () => {
           />
         </div>
 
-        <div className="bg-purple-50 p-6 rounded-xl">
+        <div className="bg-purple-50 p-6 rounded-xl animate-on-enter">
           <label className="block font-semibold text-lg mb-3 text-purple-800">
             Technology and Social Connection
           </label>
@@ -205,7 +205,7 @@ export const Slide5 = () => {
   ];
 
   return (
-    <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-xl">
+    <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-xl animate-on-enter">
       <div className="flex items-start gap-6 mb-8">
         <MessageSquare className="w-12 h-12 text-blue-600 flex-shrink-0" />
         <div>
@@ -232,7 +232,7 @@ export const Slide5 = () => {
 };
 
 export const Slide6 = () => (
-  <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-xl">
+  <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-xl animate-on-enter">
     <div className="flex items-start gap-6 mb-8">
       <Clock className="w-12 h-12 text-blue-600 flex-shrink-0" />
       <div>
@@ -283,7 +283,7 @@ export const Slide6 = () => (
 );
 
 export const Slide7 = () => (
-  <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-xl">
+  <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-xl animate-on-enter">
     <div className="flex items-start gap-6 mb-8">
       <Calendar className="w-12 h-12 text-blue-600 flex-shrink-0" />
       <div>
@@ -371,7 +371,7 @@ export const Slide8 = () => {
   ];
 
   return (
-    <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-xl">
+    <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-xl animate-on-enter">
       <div className="flex items-start gap-6 mb-8">
         <FileType className="w-12 h-12 text-blue-600 flex-shrink-0" />
         <div>
@@ -415,7 +415,7 @@ export const Slide8 = () => {
 };
 
 export const Slide9 = () => (
-  <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-xl">
+  <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-xl animate-on-enter">
     <div className="flex items-start gap-6 mb-8">
       <Newspaper className="w-12 h-12 text-blue-600 flex-shrink-0" />
       <div>
@@ -512,7 +512,7 @@ export const QuizSlide = () => {
   const score = questions.filter(q => answers[q.id] === q.correct).length;
 
   return (
-    <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-xl">
+    <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-xl animate-on-enter">
       <div className="text-center mb-8">
         <h3 className="text-3xl font-semibold mb-4 text-gray-800">Quick Quiz</h3>
         <p className="text-lg text-gray-700">Test your knowledge from this unit!</p>
