@@ -23,7 +23,7 @@ export default function Slide({ title, subtitle, children, type = 'content' }: S
   };
 
   return (
-    <div className={`min-h-screen flex items-start justify-center p-8 pt-16 ${bgColors[type]} transition-all duration-700`}>
+    <div className={`min-h-screen flex items-start justify-center p-8 pt-16 pb-32 ${bgColors[type]} transition-all duration-700`}>
       <div className="max-w-5xl w-full flex flex-col">
         <div className="text-center mb-8">
           <h1 className={`text-4xl md:text-5xl font-bold mb-3 ${textColors[type]} animate-fade-in`}>
