@@ -1,4 +1,5 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
+import gsap from 'gsap';
 import Slide from './components/Slide';
 import NavigationControls from './components/NavigationControls';
 import {
@@ -18,6 +19,7 @@ import {
 
 function App() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const slideRef = useRef<HTMLDivElement>(null);
 
   const slides = [
     {
@@ -96,12 +98,14 @@ function App() {
 
   const goToNext = useCallback(() => {
     if (currentSlide < slides.length - 1) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       setCurrentSlide(currentSlide + 1);
     }
   }, [currentSlide, slides.length]);
 
   const goToPrev = useCallback(() => {
     if (currentSlide > 0) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       setCurrentSlide(currentSlide - 1);
     }
   }, [currentSlide]);
@@ -121,10 +125,52 @@ function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [goToNext, goToPrev]);
 
+  useEffect(() => {
+    if (slideRef.current) {
+      const elements = slideRef.current.querySelectorAll('.animate-on-enter');
+
+      gsap.fromTo(
+        elements,
+        {
+          opacity: 0,
+          y: 50,
+          scale: 0.95
+        },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: 'power3.out'
+        }
+      );
+
+      const title = slideRef.current.querySelector('.slide-title');
+      const subtitle = slideRef.current.querySelector('.slide-subtitle');
+
+      if (title) {
+        gsap.fromTo(
+          title,
+          { opacity: 0, y: -30, scale: 0.9 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'back.out(1.7)' }
+        );
+      }
+
+      if (subtitle) {
+        gsap.fromTo(
+          subtitle,
+          { opacity: 0, x: -30 },
+          { opacity: 1, x: 0, duration: 0.7, delay: 0.2, ease: 'power2.out' }
+        );
+      }
+    }
+  }, [currentSlide]);
+
   const currentSlideData = slides[currentSlide];
 
   return (
-    <div className="relative">
+    <div className="relative" ref={slideRef}>
       <Slide
         title={currentSlideData.title}
         subtitle={currentSlideData.subtitle}
