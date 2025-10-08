@@ -1,44 +1,43 @@
-import { ReactNode } from 'react';
+import React from 'react';
+import { SlideProps } from '../types/slides.tsx';
 
-interface SlideProps {
-  title: string;
-  subtitle?: string;
-  children: ReactNode;
-  type?: 'title' | 'content' | 'interactive' | 'closing';
-}
-
-export default function Slide({ title, subtitle, children, type = 'content' }: SlideProps) {
-  const bgColors = {
-    title: 'bg-gradient-to-br from-blue-600 to-blue-800',
-    content: 'bg-gradient-to-br from-slate-50 to-slate-100',
-    interactive: 'bg-gradient-to-br from-emerald-50 to-emerald-100',
-    closing: 'bg-gradient-to-br from-amber-600 to-amber-800',
-  };
-
-  const textColors = {
-    title: 'text-white',
-    content: 'text-gray-900',
-    interactive: 'text-gray-900',
-    closing: 'text-white',
-  };
-
+const Slide: React.FC<SlideProps> = ({ title, subtitle, type, children }) => {
   return (
-    <div className={`min-h-screen flex items-start justify-center p-8 pt-16 pb-32 ${bgColors[type]} transition-all duration-700`}>
-      <div className="max-w-5xl w-full flex flex-col">
-        <div className="text-center mb-8">
-          <h1 className={`slide-title text-4xl md:text-5xl font-bold mb-3 ${textColors[type]}`}>
-            {title}
-          </h1>
-          {subtitle && (
-            <h2 className={`slide-subtitle text-xl md:text-2xl ${textColors[type]} opacity-90`}>
-              {subtitle}
-            </h2>
-          )}
-        </div>
-        <div className={`${textColors[type]}`}>
+    <div className="min-h-screen flex flex-col items-center justify-center p-8 relative z-10">
+      {/* Header */}
+      <div className="text-center mb-8 max-w-4xl mx-auto">
+        <h1 className="slide-title text-5xl md:text-6xl font-bold text-white mb-4 animate-on-enter">
+          {title}
+        </h1>
+        {subtitle && (
+          <h2 className="slide-subtitle text-2xl md:text-3xl text-white opacity-90 animate-on-enter">
+            {subtitle}
+          </h2>
+        )}
+      </div>
+
+      {/* Content */}
+      <div className="w-full max-w-6xl mx-auto">
+        <div className={`animate-on-enter ${
+          type === 'title' ? 'text-center' : ''
+        }`}>
           {children}
         </div>
       </div>
+
+      {/* Decorative elements based on slide type */}
+      {type === 'title' && (
+        <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+          <div className="text-white text-center">
+            <span className="block mb-2">Scroll or use arrow keys to navigate</span>
+            <svg className="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </div>
+        </div>
+      )}
     </div>
   );
-}
+};
+
+export default Slide;
